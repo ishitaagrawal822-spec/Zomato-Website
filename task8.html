@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zomato UX Case Study</title>
+<style>
+body{
+ margin:0;
+ font-family:'Segoe UI',sans-serif;
+ background:linear-gradient(135deg,#ff512f,#dd2476);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ height:100vh;
+ color:white;
+}
+
+.slide{
+ width:80%;
+ height:80%;
+ background:rgba(0,0,0,0.6);
+ border-radius:30px;
+ padding:40px;
+ display:none;
+ animation:fade .6s;
+}
+
+.active{display:block;}
+
+h1,h2{text-align:center;}
+
+ul{font-size:20px;line-height:1.8;}
+
+.btns{
+ position:absolute;
+ bottom:40px;
+ width:100%;
+ display:flex;
+ justify-content:space-around;
+}
+
+button{
+ background:#fff;
+ color:#dd2476;
+ border:none;
+ padding:12px 25px;
+ border-radius:20px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+@keyframes fade{
+ from{opacity:0;transform:scale(.8);}
+ to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide active">
+<h1>Zomato UX Case Study</h1>
+<h2>Improving Food Ordering Experience</h2>
+</div>
+
+<div class="slide">
+<h1>UX Problems</h1>
+<ul>
+<li>Too many sponsored restaurants</li>
+<li>Filters are difficult to find</li>
+<li>Checkout flow is confusing</li>
+</ul>
+</div>
+
+<div class="slide">
+<h1>Problem Analysis</h1>
+<ul>
+<li>Users feel distracted by ads</li>
+<li>More time spent searching food</li>
+<li>Higher drop-off during checkout</li>
+</ul>
+</div>
+
+<div class="slide">
+<h1>Proposed Improvements</h1>
+<ul>
+<li>Focus Mode – Hide sponsored cards</li>
+<li>Smart Filters – Easy access tabs</li>
+<li>One-page Checkout</li>
+</ul>
+</div>
+
+<div class="slide">
+<h1>Conclusion</h1>
+<h2>Better UX → Faster Orders → Happy Users</h2>
+</div>
+
+<div class="btns">
+<button onclick="prev()">⬅ Prev</button>
+<button onclick="next()">Next ➡</button>
+</div>
+
+<script>
+let index=0;
+const slides=document.querySelectorAll('.slide');
+
+function show(){
+ slides.forEach(s=>s.classList.remove('active'));
+ slides[index].classList.add('active');
+}
+
+function next(){
+ if(index<slides.length-1) index++;
+ show();
+}
+function prev(){
+ if(index>0) index--;
+ show();
+}
+</script>
+
+</body>
+</html>
